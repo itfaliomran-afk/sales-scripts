@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أداة الردود الجاهزة وإغلاق المبيعات | Business Support</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #1a202c;
+      --muted: #5a6577;
+      --border: #dce1e8;
+      --accent: #0f766e;
+      --accent-hover: #0d5e58;
+      --accent-soft: #e6f4f1;
+      --badge-bg: #eef2ff;
+      --badge-ink: #3730a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .setup-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .setup-title {
+      font-weight: 700;
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+    .grid-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .cards {
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .style-badge {
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .copy-btn:hover {
+      background: var(--accent-hover);
+    }
+    .copy-btn.copied {
+      background: #15803d;
+    }
+    .script-text {
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      white-space: pre-line;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .tip {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="tag">Business Support • أداة تنفيذ فورية</span>
+      <h1>باقة الردود الجاهزة وإغلاق المبيعات (DM Scripts)</h1>
+      <p class="subtitle">حوّل استفسارات العملاء المترددين في الرسائل والتعليقات إلى طلبات مؤكدة خلال ثوانٍ — خصّص بياناتك وانسخ الرد المناسب فوراً.</p>
+    </header>
+
+    <section class="setup-box">
+      <p class="setup-title">1. أدخل بيانات مشروعك ليتم تحديث جميع الردود تلقائياً:</p>
+      <div class="grid-inputs">
+        <div>
+          <label for="storeName">اسم المتجر أو العلامة</label>
+          <input type="text" id="storeName" placeholder="مثال: متجر أثر" value="متجرنا" oninput="renderScripts()" />
+        </div>
+        <div>
+          <label for="productName">اسم المنتج أو الخدمة</label>
+          <input type="text" id="productName" placeholder="مثال: الباقة الاحترافية" value="المنتج" oninput="renderScripts()" />
+        </div>
+        <div>
+          <label for="productPrice">السعر</label>
+          <input type="text" id="productPrice" placeholder="مثال: 150 د.ل أو 45$" value="السعر المعتمد" oninput="renderScripts()" />
+        </div>
+        <div>
+          <label for="keyBenefit">أهم ميزة أو نتيجة للعميل</label>
+          <input type="text" id="keyBenefit" placeholder="مثال: توفير 5 ساعات أسبوعياً" value="جودة عالية وتنفيذ سريع" oninput="renderScripts()" />
+        </div>
+      </div>
+    </section>
+
+    <p class="setup-title">2. اختر موقف العميل في المحادثة:</p>
+    <div class="tabs" id="tabsContainer"></div>
+
+    <div class="cards" id="cardsContainer"></div>
+
+    <footer>
+      أداة دعم الأعمال السريعة (Straight to the Point) — جاهزة للاستخدام اليومي في المبيعات
+    </footer>
+  </div>
+
+  <script>
+    const scenarios = [
+      {
+        id: "price_ask",
+        label: "سؤال: بكم السعر؟",
+        scripts: [
+          {
+            style: "أسلوب القيمة + السعر + سؤال إغلاق",
+            tip: "لا ترمِ السعر وحده؛ اربطه بالفائدة ثم اختم بسؤال سهل يبقي المحادثة مفتوحة.",
+            build: (d) => `أهلاً بك في ${d.storeName} 🌷\nسعر ${d.productName} هو ${d.productPrice}، ويشمل الحصول على ${d.keyBenefit} بشكل متكامل.\n\nهل تود أن أرسل لك تفاصيل الطلب أو طريقة التوصيل المتاحة لمنطقتك؟`
+          },
+          {
+            style: "أسلوب مباشر وسريع للعميل المستعجل",
+            tip: "مناسب لمن يسأل باختصار ويريد وضوحاً فورياً دون مقدمات طويلة.",
+            build: (d) => `مرحباً! سعر ${d.productName} حالياً هو ${d.productPrice} (جاهز للتسليم الفوري مع ${d.keyBenefit}).\nإذا حابب تحجز نسختك اليوم، اكتب لي (تم) لأرتب لك الطلب مباشرة.`
+          },
+          {
+            style: "أسلوب تشخيص احتياج العميل أولاً",
+            tip: "ممتاز إذا كان لديك أكثر من خيار وتريد ترشيح الأنسب للعميل.",
+            build: (d) => `أهلاً بك في ${d.storeName}!\nسعر ${d.productName} يبدأ من ${d.productPrice} ويمنحك ${d.keyBenefit}.\nحتى أرشح لك الخيار الأنسب بالضبط: هل تطلبه للاستخدام الشخصي أم لعملك؟`
+          }
+        ]
+      },
+      {
+        id: "too_expensive",
+        label: "اعتراض: السعر غالٍ",
+        scripts: [
+          {
+            style: "تبرير القيمة مقابل التكلفة",
+            tip: "تجنب الدفاع أو الجدال؛ اشرح ما يوفره المنتج على العميل من وقت أو خسارة.",
+            build: (d) => `أتفهم تماماً حرصك على أن يكون المبلغ في مكانه الصحيح.\nفي ${d.storeName} ركزنا في ${d.productName} على ${d.keyBenefit} حتى لا تضطر لدفع تكاليف إضافية أو إعادة التجربة مرة أخرى، لذلك قيمته (${d.productPrice}) تعوّض نفسه من أول استخدام.\n\nهل النقطة التي تهمك أكثر هي السعر أم سرعة النتيجة؟`
+          },
+          {
+            style: "تقسيم السعر إلى تكلفة يومية بسيطة",
+            tip: "يجعل الرقم يبدو أصغر بكثير مقارنة بالفائدة المستمرة.",
+            build: (d) => `معك حق في التفكير في الميزانية! لكن لو حسبتها ببساطة، سعر ${d.productName} (${d.productPrice}) يساوي تكلفة بسيطة جداً مقارنة بـ ${d.keyBenefit} التي ستحصل عليها لفترة طويلة.\nإذا تحب، أقدر أبدأ معك بالخيار الأساسي حالياً لتجرب الفرق بنفسك.`
+          },
+          {
+            style: "إزالة المخاطرة وطمأنة العميل",
+            tip: "يعالج خوف العميل من دفع المال في شيء لا يناسبه.",
+            build: (d) => `أغلب عملائنا في ${d.storeName} كان لديهم نفس التساؤل قبل التجربة، وبعد استخدام ${d.productName} أكدوا أن ${d.keyBenefit} تستحق كل قرش من الـ ${d.productPrice}.\nنحن متواجدون معك خطوة بخطوة لضمان حصولك على أفضل نتيجة.`
+          }
+        ]
+      },
+      {
+        id: "will_think",
+        label: "رد: سأفكر وأرجع لك",
+        scripts: [
+          {
+            style: "كشف السبب الحقيقي بلطف",
+            tip: "عبارة 'سأفكر' غالباً تخفي سؤالاً لم يُطرح بعد.",
+            build: (d) => `بكل تأكيد، خذ وقتك بالكامل في التفكير.\nفقط حتى أساعدك في اتخاذ القرار الأوضح: هل هناك جزئية معينة في ${d.productName} غير واضحة أو تحب أؤكدها لك قبل أن تقرر؟`
+          },
+          {
+            style: "تذكير بالعرض أو التوفر دون ضغط",
+            tip: "يحفز القرار السريع بأسلوب راقٍ ومحترم.",
+            build: (d) => `أكيد، القرار قرارك دائماً في ${d.storeName}.\nحبيت أنوه فقط أن الكمية/الدفعة الحالية بسعر ${d.productPrice} محدودة، فإذا تحب أقدر أحجز لك طلبك مبدئياً لمدة 24 ساعة حتى تؤكد لي. ما رأيك؟`
+          },
+          {
+            style: "إرسال ملخص سريع يسهل القرار",
+            tip: "يعطي العميل خلاصة مركزة يرجع إليها.",
+            build: (d) => `تمام، خذ راحتك! وهذا ملخص سريع ليكون أمامك:\n• المنتج: ${d.productName}\n• الميزة الأساسية: ${d.keyBenefit}\n• السعر: ${d.productPrice}\nمتى ما قررت، أرسل لي رسالة هنا وسأجهز طلبك فوراً.`
+          }
+        ]
+      },
+      {
+        id: "competitor",
+        label: "مقارنة مع منافس أرخص",
+        scripts: [
+          {
+            style: "إبراز الفارق النوعي باحترافية",
+            tip: "لا تذم المنافس أبداً؛ ركّز على معايير الجودة التي تميزك.",
+            build: (d) => `ممتاز أنك تقارن وتبحث عن الأفضل!\nفي السوق توجد خيارات بأسعار متفاوتة، لكن في ${d.storeName} صممنا ${d.productName} بمعايير تضمن لك ${d.keyBenefit} دون تنازل عن الجودة أو المتابعة بعد البيع.\nالفرق في السعر (${d.productPrice}) هو بالضبط فرق النتيجة التي ستحصل عليها.`
+          },
+          {
+            style: "سؤال ذكي يكشف الأولوية",
+            tip: "يعيد توجيه تفكير العميل من السعر إلى النتيجة.",
+            build: (d) => `نحترم كل الخيارات في السوق، والسعر الأقل موجود دائماً.\nلكن سؤال بسيط: هل تبحث عن أقل سعر حالياً، أم عن حل مضمون يمنحك ${d.keyBenefit} من المرة الأولى؟`
+          },
+          {
+            style: "عرض الضمان والدعم المستمر",
+            tip: "يوضح أن العميل يشتري راحة البال وليس مجرد منتج.",
+            build: (d) => `مع ${d.productName} من ${d.storeName} أنت لا تحصل فقط على المنتج، بل تحصل على ${d.keyBenefit} ودعم مباشر للإجابة عن أي استفسار.\nهذا الالتزام هو ما يجعل عملاءنا يفضلوننا حتى مع وجود بدائل أرخص.`
+          }
+        ]
+      },
+      {
+        id: "ghosted",
+        label: "متابعة بعد صمت العميل",
+        scripts: [
+          {
+            style: "متابعة خفيفة بعد 24 ساعة",
+            tip: "قصيرة وودودة ولا تشعر العميل بالإزعاج.",
+            build: (d) => `أهلاً بك مجدداً من ${d.storeName} 👋\nحبيت أطّمن إذا وصلتك تفاصيل ${d.productName} وهل ما زلت مهتماً بالحصول على ${d.keyBenefit}؟`
+          },
+          {
+            style: "متابعة تقديم المساعدة",
+            tip: "تفتح باب الحوار من زاوية الخدمة لا البيع.",
+            build: (d) => `مرحباً! لاحظت أننا لم نكمل حديثنا بخصوص ${d.productName}.\nإذا كان لديك أي استفسار حول السعر (${d.productPrice}) أو طريقة الاستلام، يسعدني توضيحه لك الآن.`
+          },
+          {
+            style: "رسالة الإغلاق المهذب (تستفز الرد الإيجابي)",
+            tip: "تُرسل بعد 3 أيام من الصمت، وغالباً ما تدفع العميل للرد فوراً.",
+            build: (d) => `مساء الخير 🌷\nبما أننا لم نتلقَّ رداً، سأفترض أن التوقيت غير مناسب حالياً وسأغلق ملف الطلب مؤقتاً.\nفي أي وقت تحتاج فيه إلى ${d.productName} للاستفادة من ${d.keyBenefit}، أبواب ${d.storeName} مفتوحة لك دائماً.`
+          }
+        ]
+      },
+      {
+        id: "closing",
+        label: "إتمام الطلب وجمع البيانات",
+        scripts: [
+          {
+            style: "نموذج تأكيد طلب سريع ومنظم",
+            tip: "اجعل خطوة الشراء واضحة في رسالة واحدة سهلة النسخ.",
+            build: (d) => `يسعدنا خدمتك في ${d.storeName}! لتأكيد طلب ${d.productName} بقيمة ${d.productPrice}، يرجى إرسال البيانات التالية:\n1. الاسم الكامل:\n2. رقم الهاتف:\n3. المدينة / العنوان:\nوسنباشر التجهيز فوراً ✅`
+          },
+          {
+            style: "تأكيد ما بعد الطلب ورفع الحماس",
+            tip: "يعزز ثقة العميل بقراره ويقلل نسبة إلغاء الطلبات.",
+            build: (d) => `تم استلام بياناتك بنجاح! شكراً لثقتك في ${d.storeName} 🤝\nطلبك لـ ${d.productName} قيد التجهيز الآن، وقريباً ستستمتع بـ ${d.keyBenefit}.\nسنتواصل معك فور الإرسال.`
+          },
+          {
+            style: "عرض إضافي ذكي (Upsell) بعد التأكيد",
+            tip: "يرفع قيمة الطلب بهدوء بعد أن اتخذ العميل قرار الشراء.",
+            build: (d) => `مبارك عليك طلب ${d.productName}! 🎉\nبما أنك أتممت طلبك الآن، يحق لك إضافة نسخة ثانية أو ترقية الباقة بخصم خاص لعملاء اليوم فقط.\nهل تحب إضافتها لنفس الشحنة؟`
+          }
+        ]
+      }
+    ];
+
+    let activeTab = scenarios[0].id;
+
+    function getData() {
+      return {
+        storeName: document.getElementById("storeName").value.trim() || "متجرنا",
+        productName: document.getElementById("productName").value.trim() || "المنتج",
+        productPrice: document.getElementById("productPrice").value.trim() || "السعر المعتمد",
+        keyBenefit: document.getElementById("keyBenefit").value.trim() || "جودة عالية وتنفيذ سريع"
+      };
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("tabsContainer");
+      container.innerHTML = scenarios.map(s => `
+        <button class="tab-btn ${s.id === activeTab ? "active" : ""}" onclick="selectTab('${s.id}')">
+          ${s.label}
+        </button>
+      `).join("");
+    }
+
+    function selectTab(id) {
+      activeTab = id;
+      renderTabs();
+      renderScripts();
+    }
+
+    function renderScripts() {
+      const data = getData();
+      const current = scenarios.find(s => s.id === activeTab);
+      const container = document.getElementById("cardsContainer");
+
+      container.innerHTML = current.scripts.map((item, idx) => {
+        const text = item.build(data);
+        const scriptId = `script_${activeTab}_${idx}`;
+        return `
+          <div class="card">
+            <div class="card-header">
+              <span class="style-badge">${item.style}</span>
+              <button class="copy-btn" onclick="copyText('${scriptId}', this)">نسخ الرد</button>
+            </div>
+            <div class="script-text" id="${scriptId}">${text}</div>
+            <div class="tip">💡 نصيحة التطبيق: ${item.tip}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = "تم النسخ ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove("copied");
+        }, 1800);
+      });
+    }
+
+    renderTabs();
+    renderScripts();
+  </script>
+</body>
+</html>
